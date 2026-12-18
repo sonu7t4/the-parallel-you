@@ -32,7 +32,7 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 const KEYWORDS = {
   founder: [
-    'business', 'startup', 'start-up', 'founder', 'found a', 'entrepreneur', 'company',
+    'business', 'startup', 'start-up', 'founder', 'found a', 'company',
     'brand', 'agency', 'launch', 'risk', 'money', 'rich', 'wealth', 'own my', 'ownership',
     'empire', 'invest', 'pitch', 'ceo', 'scale', 'sell my', 'market', 'product', 'hire',
   ],
@@ -70,6 +70,30 @@ const KEYWORDS = {
     'peace', 'meaning', 'purpose', 'spiritual', 'meditat', 'monk', 'burnout', 'burn out',
     'burnt out', 'happiness', 'simple', 'slow', 'nature', 'therapy', 'heal', 'yoga', 'silence',
     'faith', 'god', 'retreat', 'minimal', 'enough', 'wellbeing', 'well-being', 'rest',
+  ],
+  entrepreneur: [
+    'entrepreneur', 'business', 'business owner', 'small business', 'own business', 'shop',
+    'store', 'restaurant', 'cafe', 'franchise', 'self-employed', 'freelance', 'hustle',
+    'e-commerce', 'dropship', 'real estate', 'logistics', 'company owner', 'found a company',
+    'side business', 'start a company',
+  ],
+  cricketer: [
+    'cricket', 'cricketer', 'batsman', 'batter', 'bowler', 'batting', 'wicket', 'innings',
+    'test match', 't20', 'ipl', 'ranji', 'cover drive', 'googly', 'seamer', 'spinner',
+    'stumps', 'maidan',
+  ],
+  footballer: [
+    'football', 'footballer', 'soccer', 'striker', 'midfielder', 'goalkeeper', 'defender',
+    'world cup', 'fifa', 'uefa', 'transfer', 'stadium', 'number 10', 'matchday', 'offside',
+    'penalty', 'hat-trick', 'derby',
+  ],
+  actor: [
+    'actor', 'actress', 'acting', 'audition', 'theatre', 'theater', 'drama', 'stage',
+    'screen', 'casting', 'shakespear', 'improv', 'monologue', 'backstage', 'curtain call',
+  ],
+  teacher: [
+    'teach', 'teacher', 'teaching', 'school', 'classroom', 'students', 'pupil', 'lesson',
+    'curriculum', 'principal', 'headteacher', 'mentor', 'tutor', 'homework', 'faculty',
   ],
 }
 

@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from './Icons'
+import { ARCHETYPES } from '../data/index.js'
+
+const CANDIDATES = ARCHETYPES.length
 
 const LINES = [
   { label: 'anchoring to your coordinates', result: 'LOCKED' },
   { label: 'parsing divergence vector', result: 'PARSED' },
-  { label: 'seeding eight candidate timelines', result: '08' },
+  { label: `seeding ${CANDIDATES} candidate timelines`, result: String(CANDIDATES).padStart(2, '0') },
   { label: 'testing coherence / personality / regret', result: 'RUN' },
   { label: 'three branches survived', result: '03' },
   { label: 'opening a stable channel', result: 'OPEN' },

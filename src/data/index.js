@@ -1,21 +1,31 @@
 import founder from './founder'
-import artist from './artist'
-import wanderer from './wanderer'
 import operator from './operator'
 import scholar from './scholar'
+import entrepreneur from './entrepreneur'
+import artist from './artist'
+import wanderer from './wanderer'
+import cricketer from './cricketer'
+import footballer from './footballer'
+import actor from './actor'
 import caretaker from './caretaker'
 import anchor from './anchor'
 import seeker from './seeker'
+import teacher from './teacher'
 
 export const ARCHETYPES = [
   founder,
-  artist,
-  wanderer,
   operator,
   scholar,
+  entrepreneur,
+  artist,
+  wanderer,
+  cricketer,
+  footballer,
+  actor,
   caretaker,
   anchor,
   seeker,
+  teacher,
 ]
 
 export const GROUPS = [

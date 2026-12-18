@@ -21,7 +21,7 @@ npm run preview
 ## What happens
 
 1. **Calibration.** Two coordinates: your current life and the divergence.
-2. **Resolution.** The rift selects three stable branches from eight authored archetypes, one from each vector: reach, expression and ground.
+2. **Resolution.** The rift selects three stable branches from thirteen authored archetypes, one from each vector: reach, expression and ground.
 3. **Dossiers.** Read each alternate self's origin, a day in their life, their ledger of gains and costs, and their timeline.
 4. **Transmission.** Ask them anything. Three honest exchanges saturate a channel and decrypt its core signal — something this version of you sees that you might not.
 5. **Intervention.** Send one irreversible message back into a branch and change its timeline.
@@ -39,7 +39,7 @@ No backend, no analytics, no accounts. The active session and saved realities li
 src/
   App.jsx                 orchestration, chat timers, persistence
   components/             landing, calibration, realities, dossiers, chat, archive, finale
-  data/                   eight authored alternate selves
+  data/                   thirteen authored alternate selves
   lib/engine.js           seeded generation, intent matching, derived state
   lib/storage.js          session/archive persistence and transcript export
   lib/audio.js            optional Web Audio ambience
