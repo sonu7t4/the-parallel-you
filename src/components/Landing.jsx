@@ -78,14 +78,14 @@ export default function Landing({ session, onGenerate, onResume }) {
   return (
     <main className="relative z-10 flex min-h-[100svh] flex-col pt-[64px]">
       <div className="mx-auto flex w-full max-w-[1520px] flex-1 flex-col px-5 md:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/[0.06] py-4">
           <p className="eyebrow text-dim">
-            Experiment nº 014 <span className="mx-2 text-white/15">/</span> Identity divergence engine
+            Experiment nº 014 <span className="mx-2 text-ink/15">/</span> Identity divergence engine
           </p>
           <p className="eyebrow flex items-center gap-2 text-dim">
             <span className="pulse-dot" />
             Rift stable
-            <span className="ml-1 hidden text-white/20 sm:inline">—</span>
+            <span className="ml-1 hidden text-ink/20 sm:inline">—</span>
             <span className="hidden text-dim/70 sm:inline">Public terminal</span>
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function Landing({ session, onGenerate, onResume }) {
               </h1>
 
               <div className="mt-9 flex items-center gap-4 anim-rise" style={{ animationDelay: '120ms' }}>
-                <span className="h-px w-9 bg-white/25" />
+                <span className="h-px w-9 bg-ink/25" />
                 <p className="serif-italic text-xl text-bone md:text-[26px]">
                   Meet the person you could have become.
                 </p>
@@ -124,7 +124,7 @@ export default function Landing({ session, onGenerate, onResume }) {
               </p>
 
               <div
-                className="mt-10 hidden max-w-[520px] grid-cols-3 gap-4 border-t border-white/[0.08] pt-4 md:grid anim-fade"
+                className="mt-10 hidden max-w-[520px] grid-cols-3 gap-4 border-t border-ink/[0.08] pt-4 md:grid anim-fade"
                 style={{ animationDelay: '400ms' }}
               >
                 {[
@@ -133,7 +133,7 @@ export default function Landing({ session, onGenerate, onResume }) {
                   ['03', 'Talk to yourself'],
                 ].map(([number, label]) => (
                   <div key={number}>
-                    <span className="mono text-[9px] text-[#e8b45c]/70">{number}</span>
+                    <span className="mono text-[9px] text-amber/70">{number}</span>
                     <p className="mt-1 font-mono text-[8px] uppercase leading-relaxed tracking-[0.13em] text-dim">
                       {label}
                     </p>
@@ -148,7 +148,7 @@ export default function Landing({ session, onGenerate, onResume }) {
               <div className="console-topbar">
                 <span>Calibration console</span>
                 <span className="flex items-center gap-2">
-                  <span className="h-1 w-1 rounded-full bg-[#e8b45c]/70" />
+                  <span className="h-1 w-1 rounded-full bg-amber/70" />
                   Form 02-B
                 </span>
               </div>
@@ -172,10 +172,10 @@ export default function Landing({ session, onGenerate, onResume }) {
                   <button
                     type="button"
                     onClick={onResume}
-                    className="group mt-5 flex w-full items-center justify-between gap-4 border border-dashed border-white/15 bg-white/[0.018] px-3 py-2.5 text-left transition-colors hover:border-[#e8b45c]/35 hover:bg-[#e8b45c]/[0.035]"
+                    className="group mt-5 flex w-full items-center justify-between gap-4 border border-dashed border-ink/15 bg-ink/[0.018] px-3 py-2.5 text-left transition-colors hover:border-amber/35 hover:bg-amber/[0.035]"
                   >
                     <div className="min-w-0">
-                      <p className="eyebrow !text-[8px] text-[#e8b45c]/75">
+                      <p className="eyebrow !text-[8px] text-amber/75">
                         Unfinished run / {formatDate(session.createdAt)}
                       </p>
                       <p className="mt-1 truncate text-[11px] text-muted">
@@ -186,7 +186,7 @@ export default function Landing({ session, onGenerate, onResume }) {
                       <span className="mono text-[8px] text-dim">
                         {resonanceCount}/3 OPEN
                       </span>
-                      <ArrowRight size={13} className="text-[#e8b45c] transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight size={13} className="text-amber transition-transform group-hover:translate-x-0.5" />
                     </div>
                   </button>
                 )}
@@ -241,7 +241,7 @@ export default function Landing({ session, onGenerate, onResume }) {
                       className="chip"
                       title={`${sample.situation}\n\n${sample.divergence}`}
                     >
-                      <span className="h-[3px] w-[3px] rounded-full bg-[#e8b45c]/70" />
+                      <span className="h-[3px] w-[3px] rounded-full bg-amber/70" />
                       {sample.label}
                     </button>
                   ))}
@@ -253,7 +253,7 @@ export default function Landing({ session, onGenerate, onResume }) {
                 </button>
 
                 <div className="mt-3.5 flex items-start gap-2">
-                  <span className="mt-[5px] h-[3px] w-[3px] shrink-0 rounded-full bg-white/25" />
+                  <span className="mt-[5px] h-[3px] w-[3px] shrink-0 rounded-full bg-ink/25" />
                   <p className="font-mono text-[8px] leading-relaxed tracking-[0.04em] text-dim">
                     No sign-up. Nothing leaves this browser. The simulation is imaginary;
                     the questions are not.
@@ -261,7 +261,7 @@ export default function Landing({ session, onGenerate, onResume }) {
                 </div>
 
                 {session && (
-                  <p className="mt-2 font-mono text-[8px] leading-relaxed tracking-[0.04em] text-[#e8b45c]/45">
+                  <p className="mt-2 font-mono text-[8px] leading-relaxed tracking-[0.04em] text-amber/45">
                     A new run will replace the active one. Saved fragments stay in the archive.
                   </p>
                 )}
@@ -274,7 +274,7 @@ export default function Landing({ session, onGenerate, onResume }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.06] py-3">
           <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-dim/70">
             A small science-fiction experiment / built for the web
           </p>

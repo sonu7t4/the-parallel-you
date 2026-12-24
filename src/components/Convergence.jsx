@@ -13,37 +13,41 @@ function ConvergencePaths({ realities }) {
       aria-hidden="true"
     >
       <path
+        className="convergence-path"
+        style={{ '--path-accent': accents[0] }}
         d="M-40 40 C 210 40, 380 290, 600 320"
-        stroke={accents[0]}
         strokeOpacity="0.18"
         strokeWidth="0.9"
         strokeDasharray="3 9"
       />
       <path
+        className="convergence-path"
+        style={{ '--path-accent': accents[1] }}
         d="M-40 600 C 220 600, 400 360, 600 320"
-        stroke={accents[1]}
         strokeOpacity="0.2"
         strokeWidth="0.9"
         strokeDasharray="2 8"
       />
       <path
+        className="convergence-path"
+        style={{ '--path-accent': accents[2] }}
         d="M1240 190 C 950 190, 820 300, 600 320"
-        stroke={accents[2]}
         strokeOpacity="0.22"
         strokeWidth="0.9"
         strokeDasharray="3 8"
       />
       <path
+        className="convergence-path"
+        style={{ '--path-accent': accents[0] }}
         d="M1240 560 C 990 560, 790 380, 600 320"
-        stroke={accents[0]}
         strokeOpacity="0.1"
         strokeWidth="0.8"
         strokeDasharray="1 10"
       />
-      <circle cx="600" cy="320" r="4" fill="#e8b45c" fillOpacity="0.8" />
-      <circle cx="600" cy="320" r="16" stroke="#e8b45c" strokeOpacity="0.22" strokeWidth="0.8" />
-      <circle cx="600" cy="320" r="52" stroke="#f1eee7" strokeOpacity="0.06" strokeWidth="0.7" />
-      <circle cx="600" cy="320" r="102" stroke="#f1eee7" strokeOpacity="0.04" strokeWidth="0.7" strokeDasharray="1 12" />
+      <circle className="fill-amber" cx="600" cy="320" r="4" fillOpacity="0.8" />
+      <circle className="stroke-amber" cx="600" cy="320" r="16" strokeOpacity="0.22" strokeWidth="0.8" />
+      <circle className="stroke-ink" cx="600" cy="320" r="52" strokeOpacity="0.06" strokeWidth="0.7" />
+      <circle className="stroke-ink" cx="600" cy="320" r="102" strokeOpacity="0.04" strokeWidth="0.7" strokeDasharray="1 12" />
     </svg>
   )
 }
@@ -91,12 +95,12 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
       ref={scrollRef}
     >
       <div className="relative min-h-full">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/[0.07] bg-[#070708]/82 px-5 py-3.5 backdrop-blur-xl md:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ink/[0.07] bg-void/82 px-5 py-3.5 backdrop-blur-xl md:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <SignalMark size={18} className="shrink-0" />
             <span className="mono truncate text-[8px] uppercase tracking-[0.18em] text-muted">
               Convergence<span className="hidden sm:inline"> log</span>
-              <span className="mx-1.5 text-white/20">/</span>
+              <span className="mx-1.5 text-ink/20">/</span>
               Run {session.sessionId.slice(-4)}
             </span>
           </div>
@@ -117,7 +121,7 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
 
           <header className="relative z-10 mx-auto max-w-4xl text-center">
             <p className="eyebrow flex items-center justify-center gap-2.5 text-muted anim-fade">
-              <span className="pulse-dot !bg-[#e8b45c] after:!border-[#e8b45c]/40" />
+              <span className="pulse-dot !bg-amber after:!border-amber/40" />
               All three branches synchronized
             </p>
             <h1
@@ -144,13 +148,14 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
             </p>
           </header>
 
-          <section className="relative z-10 mt-14 grid border-y border-white/[0.09] md:grid-cols-3 anim-rise" style={{ animationDelay: '260ms' }}>
+          <section className="relative z-10 mt-14 grid border-y border-ink/[0.09] md:grid-cols-3 anim-rise" style={{ animationDelay: '260ms' }}>
             {session.realities.map((reality, index) => (
               <article
                 key={reality.id}
                 className={`relative p-5 sm:p-7 ${
-                  index > 0 ? 'border-t border-white/[0.08] md:border-l md:border-t-0' : ''
+                  index > 0 ? 'border-t border-ink/[0.08] md:border-l md:border-t-0' : ''
                 }`}
+                style={{ '--accent': reality.accent }}
               >
                 <span
                   className="absolute left-0 top-0 h-px w-full opacity-50 md:w-auto"
@@ -159,10 +164,7 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
                   }}
                 />
                 <div className="flex items-baseline justify-between gap-3">
-                  <span
-                    className="serif-italic text-[42px] leading-none"
-                    style={{ color: reality.accent }}
-                  >
+                  <span className="accent serif-italic text-[42px] leading-none">
                     {reality.letter}
                   </span>
                   <span className="mono text-[7px] uppercase tracking-[0.15em] text-dim">
@@ -181,9 +183,9 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
 
           <section className="relative z-10 mx-auto mt-16 max-w-4xl text-center anim-rise" style={{ animationDelay: '100ms' }}>
             <div className="flex items-center justify-center gap-4">
-              <span className="h-px w-12 bg-white/15" />
-              <p className="eyebrow !text-[8px] text-[#e8b45c]/80">The common frequency</p>
-              <span className="h-px w-12 bg-white/15" />
+              <span className="h-px w-12 bg-ink/15" />
+              <p className="eyebrow !text-[8px] text-amber/80">The common frequency</p>
+              <span className="h-px w-12 bg-ink/15" />
             </div>
 
             <h2 className="mt-7 text-[clamp(1.9rem,3.8vw,3.3rem)] font-medium leading-[1.02] tracking-[-0.04em] text-ink">
@@ -205,17 +207,17 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
               <br />
               another version of your life.
             </p>
-            <p className="serif-italic mx-auto mt-4 max-w-3xl text-[clamp(1.8rem,3.6vw,3.2rem)] leading-[1.02] text-[#e8b45c]">
+            <p className="serif-italic mx-auto mt-4 max-w-3xl text-[clamp(1.8rem,3.6vw,3.2rem)] leading-[1.02] text-amber">
               It is the part of you that already knows.
             </p>
           </section>
 
           <section className="relative z-10 mx-auto mt-16 max-w-2xl anim-rise" style={{ animationDelay: '240ms' }}>
-            <div className="border border-[#e8b45c]/25 bg-[#e8b45c]/[0.035] p-6 sm:p-8">
+            <div className="border border-amber/25 bg-amber/[0.035] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-1 w-1 rounded-full bg-[#e8b45c]" />
-                  <p className="eyebrow !text-[8px] text-[#e8b45c]/80">The only way back</p>
+                  <span className="h-1 w-1 rounded-full bg-amber" />
+                  <p className="eyebrow !text-[8px] text-amber/80">The only way back</p>
                 </div>
                 <span className="mono text-[7px] uppercase tracking-[0.14em] text-dim">
                   01 step / 07 days
@@ -231,10 +233,10 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
               </p>
 
               {recorded && !editing ? (
-                <div className="mt-5 border-l border-[#e8b45c]/50 pl-4">
+                <div className="mt-5 border-l border-amber/50 pl-4">
                   <div className="flex items-center gap-2">
-                    <Check size={12} className="text-[#e8b45c]" />
-                    <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-[#e8b45c]/80">
+                    <Check size={12} className="text-amber" />
+                    <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-amber/80">
                       Recorded / {session.commitmentAt ? formatDate(session.commitmentAt) : 'now'}
                     </p>
                   </div>
@@ -265,12 +267,12 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
                       onChange={(event) => setDraft(event.target.value.slice(0, 140))}
                       maxLength={140}
                       placeholder="Send one honest step into the world…"
-                      className="h-11 min-w-0 flex-1 border border-white/[0.13] bg-black/20 px-3.5 text-[12px] text-ink outline-none transition-colors placeholder:text-dim/60 focus:border-[#e8b45c]/45"
+                      className="h-11 min-w-0 flex-1 border border-ink/[0.13] bg-field/45 px-3.5 text-[12px] text-ink outline-none transition-colors placeholder:text-dim/60 focus:border-amber/45"
                     />
                     <button
                       type="submit"
                       disabled={!canRecord}
-                      className="flex h-11 items-center justify-center gap-2 bg-[#e8b45c] px-4 font-mono text-[8px] uppercase tracking-[0.14em] text-[#08080a] transition-opacity hover:opacity-90 disabled:opacity-30"
+                      className="flex h-11 items-center justify-center gap-2 bg-amber px-4 font-mono text-[8px] uppercase tracking-[0.14em] text-[#08080a] transition-opacity hover:opacity-90 disabled:opacity-30"
                     >
                       Record step
                       <ArrowRight size={12} />
@@ -287,7 +289,7 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
                 </form>
               )}
 
-              <div className="mt-5 border-t border-white/[0.07] pt-4">
+              <div className="mt-5 border-t border-ink/[0.07] pt-4">
                 <p className="serif-italic text-[16px] text-bone/80">
                   The experiment ends here. Your life does not.
                 </p>
@@ -307,14 +309,14 @@ export default function Convergence({ open, session, onClose, onCommit, onDownlo
             <button
               type="button"
               onClick={onClose}
-              className="group flex items-center gap-2.5 border border-[#e8b45c]/35 bg-[#e8b45c]/[0.06] px-4 py-3 font-mono text-[8px] uppercase tracking-[0.14em] text-[#e8b45c] transition-colors hover:bg-[#e8b45c]/10"
+              className="group flex items-center gap-2.5 border border-amber/35 bg-amber/[0.06] px-4 py-3 font-mono text-[8px] uppercase tracking-[0.14em] text-amber transition-colors hover:bg-amber/10"
             >
               Return to the realities
               <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
 
-          <footer className="relative z-10 mt-16 flex flex-col items-center gap-3 border-t border-white/[0.07] pt-6 sm:flex-row sm:justify-between">
+          <footer className="relative z-10 mt-16 flex flex-col items-center gap-3 border-t border-ink/[0.07] pt-6 sm:flex-row sm:justify-between">
             <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-dim/60">
               The Parallel You / experiment nº 014
             </p>

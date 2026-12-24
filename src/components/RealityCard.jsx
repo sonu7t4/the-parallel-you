@@ -57,11 +57,11 @@ export default function RealityCard({ reality, saved, onOpen, onToggleSave, dela
 
         <div className="mono mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[7.5px] uppercase tracking-[0.1em] text-dim">
           <span>{reality.location}</span>
-          <span className="h-[2px] w-[2px] rounded-full bg-white/25" />
+          <span className="h-[2px] w-[2px] rounded-full bg-ink/25" />
           <span>{reality.branchAge}</span>
         </div>
 
-        <p className="mt-5 border-l border-white/12 pl-3.5 text-[11.5px] leading-[1.7] text-muted/90">
+        <p className="mt-5 border-l border-ink/12 pl-3.5 text-[11.5px] leading-[1.7] text-muted/90">
           &ldquo;{reality.quote}&rdquo;
         </p>
 
@@ -78,7 +78,7 @@ export default function RealityCard({ reality, saved, onOpen, onToggleSave, dela
         </div>
       </button>
 
-      <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/[0.07] px-5 py-3">
+      <div className="relative z-10 flex items-center justify-between gap-3 border-t border-ink/[0.07] px-5 py-3">
         <button
           type="button"
           onClick={() => onToggleSave(reality)}
@@ -89,15 +89,14 @@ export default function RealityCard({ reality, saved, onOpen, onToggleSave, dela
           <Bookmark
             size={13}
             filled={saved}
-            className={saved ? 'text-[var(--accent)]' : ''}
+            className={saved ? 'accent' : ''}
           />
           {saved ? 'In archive' : 'Save reality'}
         </button>
         <button
           type="button"
           onClick={() => onOpen(reality.id)}
-          className="group flex items-center gap-2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
-          style={{ color: reality.accent }}
+          className="accent group flex items-center gap-2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
         >
           Enter reality
           <ArrowUpRight

@@ -248,9 +248,47 @@ export function SignalMark({ className = '', size = 30 }) {
       <ellipse cx="16" cy="19" rx="11" ry="16" stroke="currentColor" strokeWidth="1" opacity="0.2" transform="rotate(60 16 19)" />
       <ellipse cx="16" cy="19" rx="11" ry="16" stroke="currentColor" strokeWidth="1" opacity="0.2" transform="rotate(-60 16 19)" />
       <circle cx="16" cy="19" r="1.6" fill="currentColor" />
-      <circle cx="16" cy="4.5" r="2.1" fill="#e8b45c" />
+      <circle cx="16" cy="4.5" r="2.1" className="fill-amber" />
       <circle cx="25.5" cy="25" r="1.4" fill="currentColor" opacity="0.55" />
       <circle cx="6.5" cy="25" r="1.4" fill="currentColor" opacity="0.55" />
+    </svg>
+  )
+}
+
+export function Sun({ className = '', size = 16 }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6" />
+    </svg>
+  )
+}
+
+export function Moon({ className = '', size = 16 }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8Z" />
     </svg>
   )
 }

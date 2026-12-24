@@ -79,7 +79,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
         aria-modal="true"
         aria-labelledby="archive-title"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.08] bg-[#0a0a0c]/95 px-5 py-4 backdrop-blur-xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/[0.08] bg-surface/95 px-5 py-4 backdrop-blur-xl">
           <div>
             <p className="eyebrow !text-[8px] text-dim">The archive / local vault</p>
             <h2 id="archive-title" className="serif mt-1 text-[26px] leading-none text-ink">
@@ -89,7 +89,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center border border-white/[0.12] text-muted transition-colors hover:border-white/25 hover:text-ink"
+            className="flex h-8 w-8 items-center justify-center border border-ink/[0.12] text-muted transition-colors hover:border-ink/25 hover:text-ink"
             aria-label="Close archive"
             autoFocus
           >
@@ -103,7 +103,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
             account, no cloud, no one else&apos;s eyes.
           </p>
 
-          <div className="mt-4 flex items-center justify-between border-y border-white/[0.06] py-2.5">
+          <div className="mt-4 flex items-center justify-between border-y border-ink/[0.06] py-2.5">
             <span className="mono text-[7px] uppercase tracking-[0.14em] text-dim">
               {String(items.length).padStart(2, '0')} fragments stored
             </span>
@@ -113,8 +113,8 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
           </div>
 
           {items.length === 0 ? (
-            <div className="mt-8 border border-dashed border-white/[0.1] px-6 py-12 text-center">
-              <p className="serif-italic text-[46px] leading-none text-white/[0.12]">00</p>
+            <div className="mt-8 border border-dashed border-ink/[0.1] px-6 py-12 text-center">
+              <p className="serif-italic text-[46px] leading-none text-ink/[0.12]">00</p>
               <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.18em] text-muted">
                 No realities saved
               </p>
@@ -132,7 +132,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
                 return (
                   <article
                     key={item.key}
-                    className="relative overflow-hidden border border-white/[0.09] bg-white/[0.018]"
+                    className="relative overflow-hidden border border-ink/[0.09] bg-ink/[0.018]"
                     style={{ '--accent': item.accent }}
                   >
                     <span
@@ -146,7 +146,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
                             <span className="mono text-[7px] uppercase tracking-[0.15em] accent">
                               Subject {item.letter}
                             </span>
-                            <span className="h-[2px] w-[2px] rounded-full bg-white/25" />
+                            <span className="h-[2px] w-[2px] rounded-full bg-ink/25" />
                             <span className="mono text-[7px] uppercase tracking-[0.12em] text-dim">
                               {formatDate(item.savedAt)}
                             </span>
@@ -169,14 +169,14 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
 
                       <div className="mono mt-3 flex flex-wrap gap-x-2.5 gap-y-1 text-[7px] uppercase tracking-[0.1em] text-dim">
                         <span>{item.location}</span>
-                        <span className="text-white/20">/</span>
+                        <span className="text-ink/20">/</span>
                         <span>{item.branchAge}</span>
-                        <span className="text-white/20">/</span>
+                        <span className="text-ink/20">/</span>
                         <span>{current ? 'Active run' : `Run ${item.sessionId?.slice(-4) ?? '—'}`}</span>
                       </div>
 
                       {expanded && (
-                        <div className="anim-message mt-4 border-t border-white/[0.07] pt-4">
+                        <div className="anim-message mt-4 border-t border-ink/[0.07] pt-4">
                           <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-dim">
                             Divergence trigger
                           </p>
@@ -195,7 +195,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
                             ))}
                           </div>
 
-                          <div className="mt-4 border-t border-white/[0.07] pt-3">
+                          <div className="mt-4 border-t border-ink/[0.07] pt-3">
                             {item.unlocked ? (
                               <>
                                 <div className="flex items-center gap-1.5">
@@ -220,7 +220,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
                         </div>
                       )}
 
-                      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.07] pt-3">
+                      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink/[0.07] pt-3">
                         <button
                           type="button"
                           onClick={() => setExpandedKey(expanded ? null : item.key)}
@@ -257,8 +257,8 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
                           }}
                           className={`ml-auto font-mono text-[7.5px] uppercase tracking-[0.12em] transition-colors ${
                             confirmKey === item.key
-                              ? 'text-[#ef7e76]'
-                              : 'text-dim hover:text-[#ef7e76]/80'
+                              ? 'text-coral'
+                              : 'text-dim hover:text-coral/80'
                           }`}
                         >
                           {confirmKey === item.key ? 'Confirm remove' : 'Remove'}
@@ -272,7 +272,7 @@ export default function ArchiveDrawer({ open, items, session, onClose, onRemove,
           )}
         </div>
 
-        <div className="sticky bottom-0 border-t border-white/[0.07] bg-[#0a0a0c]/95 px-5 py-3 backdrop-blur-xl">
+        <div className="sticky bottom-0 border-t border-ink/[0.07] bg-surface/95 px-5 py-3 backdrop-blur-xl">
           <p className="flex items-center gap-2 font-mono text-[7px] uppercase tracking-[0.13em] text-dim/60">
             <Bookmark size={10} />
             The archive is held in localStorage · clearing browser data clears the vault

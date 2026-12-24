@@ -1,6 +1,7 @@
 const SESSION_KEY = 'tpy.session.v1'
 const ARCHIVE_KEY = 'tpy.archive.v1'
 const AUDIO_KEY = 'tpy.audio.v1'
+const THEME_KEY = 'tpy.theme.v1'
 
 function safeParse(value, fallback) {
   try {
@@ -92,6 +93,26 @@ export function loadAudioPreference() {
   } catch {
     return false
   }
+}
+
+export function saveThemePreference(theme) {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(THEME_KEY, theme === 'light' ? 'light' : 'dark')
+  } catch {
+    /* no-op */
+  }
+}
+
+export function loadThemePreference() {
+  if (typeof window === 'undefined') return 'dark'
+  try {
+    const stored = window.localStorage.getItem(THEME_KEY)
+    if (stored === 'light' || stored === 'dark') return stored
+  } catch {
+    /* fall through to the system preference */
+  }
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
 export function buildTranscript(session) {

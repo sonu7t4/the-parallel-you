@@ -50,12 +50,12 @@ export default function Calibration({ input, onComplete }) {
   return (
     <main className="calibration-stage relative z-10 flex min-h-[100svh] flex-col pt-[64px]">
       <div className="mx-auto flex w-full max-w-[1260px] flex-1 flex-col px-5 pb-10 pt-5 md:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/[0.06] pb-3">
           <p className="eyebrow text-dim">
-            Resolving experiment nº 014 <span className="mx-2 text-white/15">/</span> Channel 03
+            Resolving experiment nº 014 <span className="mx-2 text-ink/15">/</span> Channel 03
           </p>
-          <p className="eyebrow flex items-center gap-2 text-[#e8b45c]/70">
-            <span className="pulse-dot !bg-[#e8b45c] after:!border-[#e8b45c]/40" />
+          <p className="eyebrow flex items-center gap-2 text-amber/70">
+            <span className="pulse-dot !bg-amber after:!border-amber/40" />
             Do not close the channel
           </p>
         </div>
@@ -64,34 +64,36 @@ export default function Calibration({ input, onComplete }) {
           <div className="relative mx-auto flex w-full max-w-[420px] items-center justify-center">
             <div className="relative aspect-square w-full">
               <svg viewBox="0 0 320 320" className="h-full w-full -rotate-90" aria-hidden="true">
-                <circle cx="160" cy="160" r="150" stroke="rgba(241,238,231,0.08)" strokeWidth="0.7" />
+                <circle className="stroke-ink" cx="160" cy="160" r="150" strokeOpacity="0.08" strokeWidth="0.7" />
                 <circle
+                  className="stroke-ink"
                   cx="160"
                   cy="160"
                   r="143"
-                  stroke="rgba(241,238,231,0.1)"
+                  strokeOpacity="0.1"
                   strokeWidth="0.6"
                   strokeDasharray="1 9"
                 />
                 <circle
+                  className="stroke-ink"
                   cx="160"
                   cy="160"
                   r={R}
-                  stroke="rgba(241,238,231,0.08)"
+                  strokeOpacity="0.08"
                   strokeWidth="1"
                 />
                 <circle
+                  className="stroke-amber"
                   cx="160"
                   cy="160"
                   r={R}
-                  stroke="#e8b45c"
                   strokeWidth="1.2"
                   strokeLinecap="round"
                   strokeDasharray={CIRCUMFERENCE}
                   strokeDashoffset={CIRCUMFERENCE * (1 - progress / 100)}
                   style={{ transition: 'stroke-dashoffset 120ms linear' }}
                 />
-                <circle cx="160" cy="160" r="118" stroke="rgba(241,238,231,0.06)" strokeWidth="0.6" />
+                <circle className="stroke-ink" cx="160" cy="160" r="118" strokeOpacity="0.06" strokeWidth="0.6" />
               </svg>
 
               <div className="pointer-events-none absolute inset-0">
@@ -99,13 +101,13 @@ export default function Calibration({ input, onComplete }) {
                   <div className="calibration-scan" />
                 </div>
                 <div className="absolute left-1/2 top-[8.5%] -translate-x-1/2">
-                  <span className="block h-1.5 w-1.5 rounded-full bg-[#e8b45c] shadow-[0_0_14px_rgba(232,180,92,0.6)]" />
+                  <span className="block h-1.5 w-1.5 rounded-full bg-amber amber-glow" />
                 </div>
                 <div className="absolute bottom-[17%] left-[12%]">
-                  <span className="block h-1 w-1 rounded-full bg-[#ef7e76]/70" />
+                  <span className="block h-1 w-1 rounded-full bg-coral/70" />
                 </div>
                 <div className="absolute bottom-[17%] right-[12%]">
-                  <span className="block h-1 w-1 rounded-full bg-[#5cd6c5]/70" />
+                  <span className="block h-1 w-1 rounded-full bg-mint/70" />
                 </div>
               </div>
 
@@ -117,9 +119,9 @@ export default function Calibration({ input, onComplete }) {
                   <span className="mono text-[60px] font-light leading-none tracking-[-0.06em] text-ink">
                     {String(progress).padStart(3, '0')}
                   </span>
-                  <span className="mono mt-2 text-[13px] text-[#e8b45c]">%</span>
+                  <span className="mono mt-2 text-[13px] text-amber">%</span>
                 </div>
-                <span className="mt-3 h-px w-12 bg-white/10" />
+                <span className="mt-3 h-px w-12 bg-ink/10" />
                 <span className="mono mt-3 text-[8px] uppercase tracking-[0.2em] text-muted">
                   {progress < 100 ? 'Resolving' : 'Branches found'}
                 </span>
@@ -134,21 +136,21 @@ export default function Calibration({ input, onComplete }) {
           </div>
 
           <div className="w-full max-w-[620px] justify-self-end">
-            <p className="eyebrow text-[#e8b45c]/70">Live resolution / the other side</p>
+            <p className="eyebrow text-amber/70">Live resolution / the other side</p>
             <h1 className="serif mt-3 text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[0.98] tracking-[-0.03em]">
               Listening for
               <br />
               <span className="serif-italic text-bone">the other you.</span>
             </h1>
 
-            <div className="mt-6 grid gap-3 border-y border-white/[0.07] py-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-3 border-y border-ink/[0.07] py-4 sm:grid-cols-2">
               <div>
                 <p className="eyebrow !text-[8px] text-dim">Current vector</p>
                 <p className="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-muted">
                   &ldquo;{input.situation}&rdquo;
                 </p>
               </div>
-              <div className="sm:border-l sm:border-white/[0.07] sm:pl-4">
+              <div className="sm:border-l sm:border-ink/[0.07] sm:pl-4">
                 <p className="eyebrow !text-[8px] text-dim">Divergence</p>
                 <p className="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-muted">
                   &ldquo;{input.divergence}&rdquo;
@@ -156,7 +158,7 @@ export default function Calibration({ input, onComplete }) {
               </div>
             </div>
 
-            <div className="mt-5 border border-white/[0.08] bg-black/25 px-4 py-3.5 font-mono text-[10px] leading-[1.9] tracking-[0.01em]">
+            <div className="mt-5 border border-ink/[0.08] bg-field/45 px-4 py-3.5 font-mono text-[10px] leading-[1.9] tracking-[0.01em]">
               <div className="mb-1 flex items-center justify-between text-[8px] uppercase tracking-[0.18em] text-dim">
                 <span>Calibration log</span>
                 <span>Local / encrypted by silence</span>
@@ -171,15 +173,15 @@ export default function Calibration({ input, onComplete }) {
                     className="terminal-line flex items-baseline justify-between gap-4"
                   >
                     <span className={isLast && !complete ? 'text-ink/80' : 'text-muted/70'}>
-                      <span className="mr-2 text-[#e8b45c]/60">&gt;</span>
+                      <span className="mr-2 text-amber/60">&gt;</span>
                       {line.label}
                       {isLast && !complete ? '…' : ''}
                     </span>
                     <span
                       className={
                         isLast && !complete
-                          ? 'text-[#e8b45c]/70'
-                          : 'text-[#5cd6c5]/60'
+                          ? 'text-amber/70'
+                          : 'text-mint/60'
                       }
                     >
                       {isLast && !complete ? '···' : line.result}
@@ -188,7 +190,7 @@ export default function Calibration({ input, onComplete }) {
                 )
               })}
               {lineIndex >= LINES.length && (
-                <div className="mt-1 flex items-center gap-2 border-t border-white/[0.06] pt-2 text-[8px] uppercase tracking-[0.16em] text-[#5cd6c5]/70">
+                <div className="mt-1 flex items-center gap-2 border-t border-ink/[0.06] pt-2 text-[8px] uppercase tracking-[0.16em] text-mint/70">
                   <span className="pulse-dot" />
                   Channel open. Entering the branches.
                 </div>
@@ -211,7 +213,7 @@ export default function Calibration({ input, onComplete }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/[0.06] pt-3">
+        <div className="flex items-center justify-between border-t border-ink/[0.06] pt-3">
           <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-dim/50">
             Processing is local / the feelings are not
           </span>

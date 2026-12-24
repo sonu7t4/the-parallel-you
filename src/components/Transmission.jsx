@@ -55,7 +55,7 @@ export default function Transmission({ reality, messages, typing, unlocked, onSe
                   backgroundColor:
                     index < Math.min(count, RESONANCE_TARGET)
                       ? reality.accent
-                      : 'rgba(241,238,231,0.12)',
+                      : 'rgb(var(--ink-rgb) / 0.12)',
                 }}
               />
             ))}
@@ -143,7 +143,7 @@ export default function Transmission({ reality, messages, typing, unlocked, onSe
         </div>
       </div>
 
-      <div className="border-t border-white/[0.07] p-3 sm:p-4">
+      <div className="border-t border-ink/[0.07] p-3 sm:p-4">
         {!unlocked && (
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.12em] text-dim">
@@ -182,7 +182,7 @@ export default function Transmission({ reality, messages, typing, unlocked, onSe
         )}
 
         <form onSubmit={submit} className="flex items-center gap-2">
-          <div className="flex h-[42px] min-w-0 flex-1 items-center border border-white/10 bg-black/25 px-3 transition-colors focus-within:border-white/25">
+          <div className="flex h-[42px] min-w-0 flex-1 items-center border border-ink/10 bg-field/45 px-3 transition-colors focus-within:border-ink/25">
             <span className="mr-2 font-mono text-[11px] text-dim">&gt;</span>
             <input
               type="text"

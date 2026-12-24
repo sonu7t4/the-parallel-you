@@ -34,7 +34,7 @@ function SectionHeading({ index, label, right }) {
     <div className="flex items-center justify-between gap-4">
       <div className="flex items-center gap-3">
         <span className="mono text-[8px] accent">{index}</span>
-        <span className="h-px w-7 bg-[var(--accent)]/25" />
+        <span className="accent-line h-px w-7" />
         <h2 className="font-mono text-[8.5px] uppercase tracking-[0.2em] text-ink/75">
           {label}
         </h2>
@@ -56,8 +56,8 @@ function CoreSignalPanel({ reality, unlocked, count, onOpenTransmission }) {
       <section
         className="relative mt-10 overflow-hidden border p-5 sm:p-6"
         style={{
-          borderColor: `${reality.accent}33`,
-          background: `linear-gradient(130deg, ${reality.accent}08, transparent 65%)`,
+          borderColor: 'color-mix(in srgb, var(--accent-ink) 26%, transparent)',
+          background: `linear-gradient(130deg, ${reality.accent}12, transparent 65%)`,
         }}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -86,7 +86,7 @@ function CoreSignalPanel({ reality, unlocked, count, onOpenTransmission }) {
                 className="h-px flex-1"
                 style={{
                   backgroundColor:
-                    index < count ? reality.accent : 'rgba(241,238,231,0.12)',
+                    index < count ? reality.accent : 'rgb(var(--ink-rgb) / 0.12)',
                 }}
               />
             ))}
@@ -95,7 +95,10 @@ function CoreSignalPanel({ reality, unlocked, count, onOpenTransmission }) {
             type="button"
             onClick={onOpenTransmission}
             className="group flex items-center gap-2 border px-3.5 py-2 font-mono text-[8px] uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
-            style={{ borderColor: `${reality.accent}55`, color: reality.accent }}
+            style={{
+              borderColor: 'color-mix(in srgb, var(--accent-ink) 42%, transparent)',
+              color: 'var(--accent-ink)',
+            }}
           >
             Continue transmission
             <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
@@ -109,8 +112,8 @@ function CoreSignalPanel({ reality, unlocked, count, onOpenTransmission }) {
     <section
       className="relative mt-10 overflow-hidden border p-5 sm:p-7"
       style={{
-        borderColor: `${reality.accent}4d`,
-        background: `linear-gradient(120deg, ${reality.accent}0a, transparent 60%)`,
+        borderColor: 'color-mix(in srgb, var(--accent-ink) 36%, transparent)',
+        background: `linear-gradient(120deg, ${reality.accent}14, transparent 60%)`,
       }}
     >
       <div
@@ -143,16 +146,16 @@ function Overview({ reality, unlocked, count, onOpenTransmission, onOpenTimeline
             </p>
           ))}
         </div>
-        <p className="serif-italic mt-7 max-w-2xl border-l border-[var(--accent)]/40 pl-5 text-[22px] leading-[1.4] text-ink/85 sm:text-[25px]">
+        <p className="accent-border serif-italic mt-7 max-w-2xl border-l pl-5 text-[22px] leading-[1.4] text-ink/85 sm:text-[25px]">
           &ldquo;{reality.quote}&rdquo;
         </p>
       </section>
 
-      <section className="mt-10 border-t border-white/[0.07] pt-8">
+      <section className="mt-10 border-t border-ink/[0.07] pt-8">
         <SectionHeading index="02" label="A day in this life" />
         <div className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2">
           {reality.day.map((moment) => (
-            <div key={moment.time} className="border-t border-white/[0.07] pt-3">
+            <div key={moment.time} className="border-t border-ink/[0.07] pt-3">
               <span className="mono text-[9px] accent">{moment.time}</span>
               <p className="mt-1.5 text-[12px] leading-[1.75] text-muted">{moment.text}</p>
             </div>
@@ -160,7 +163,7 @@ function Overview({ reality, unlocked, count, onOpenTransmission, onOpenTimeline
         </div>
       </section>
 
-      <section className="mt-10 border-t border-white/[0.07] pt-8">
+      <section className="mt-10 border-t border-ink/[0.07] pt-8">
         <SectionHeading index="03" label="The ledger" right="What it gave / what it cost" />
         <div className="mt-5 grid gap-8 sm:grid-cols-2">
           <div>
@@ -175,11 +178,11 @@ function Overview({ reality, unlocked, count, onOpenTransmission, onOpenTimeline
             </ul>
           </div>
           <div>
-            <p className="eyebrow !text-[8px] text-[#ef7e76]/75">What it cost</p>
+            <p className="eyebrow !text-[8px] text-coral/75">What it cost</p>
             <ul className="mt-3.5 space-y-3">
               {reality.regrets.map((item) => (
                 <li key={item} className="flex gap-3 text-[12px] leading-[1.7] text-muted">
-                  <span className="mt-[8px] h-[3px] w-[3px] shrink-0 rounded-full bg-[#ef7e76]/70" />
+                  <span className="mt-[8px] h-[3px] w-[3px] shrink-0 rounded-full bg-coral/70" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -195,7 +198,7 @@ function Overview({ reality, unlocked, count, onOpenTransmission, onOpenTimeline
         onOpenTransmission={onOpenTransmission}
       />
 
-      <div className="mt-8 flex flex-wrap gap-2.5 border-t border-white/[0.07] pt-6">
+      <div className="mt-8 flex flex-wrap gap-2.5 border-t border-ink/[0.07] pt-6">
         <button type="button" onClick={onOpenTimeline} className="btn-outline group">
           Read the timeline
           <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
@@ -250,7 +253,7 @@ function TimelinePanel({ reality, session, onIntervene }) {
                     {event.mark}
                   </span>
                   {event.isIntervention && (
-                    <span className="border border-[#e8b45c]/30 px-1.5 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.14em] text-[#e8b45c]/80">
+                    <span className="border border-amber/30 px-1.5 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.14em] text-amber/80">
                       Intervention
                     </span>
                   )}
@@ -336,7 +339,7 @@ export default function Dossier({
   return (
     <main className="relative z-10 pt-[64px]" style={{ '--accent': reality.accent }}>
       <div className="mx-auto w-full max-w-[1520px] px-5 md:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.06] py-3.5">
           <button
             type="button"
             onClick={onBack}
@@ -350,11 +353,11 @@ export default function Dossier({
             <span className="mono text-[8px] uppercase tracking-[0.14em] text-dim">
               Subject {index + 1} / 03
             </span>
-            <div className="flex border border-white/[0.09]">
+            <div className="flex border border-ink/[0.09]">
               <button
                 type="button"
                 onClick={() => onNavigate(prev.id, 'overview')}
-                className="flex h-7 w-7 items-center justify-center border-r border-white/[0.09] text-muted transition-colors hover:bg-white/[0.04] hover:text-ink"
+                className="flex h-7 w-7 items-center justify-center border-r border-ink/[0.09] text-muted transition-colors hover:bg-ink/[0.04] hover:text-ink"
                 aria-label={`Open previous subject, ${prev.codename}`}
               >
                 <ChevronLeft size={12} />
@@ -362,7 +365,7 @@ export default function Dossier({
               <button
                 type="button"
                 onClick={() => onNavigate(next.id, 'overview')}
-                className="flex h-7 w-7 items-center justify-center text-muted transition-colors hover:bg-white/[0.04] hover:text-ink"
+                className="flex h-7 w-7 items-center justify-center text-muted transition-colors hover:bg-ink/[0.04] hover:text-ink"
                 aria-label={`Open next subject, ${next.codename}`}
               >
                 <ArrowRight size={12} />
@@ -376,9 +379,9 @@ export default function Dossier({
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <span className="eyebrow !text-[8px] text-muted">Subject {reality.letter}</span>
-                <span className="h-[2px] w-[2px] rounded-full bg-white/25" />
+                <span className="h-[2px] w-[2px] rounded-full bg-ink/25" />
                 <span className="eyebrow !text-[8px] text-dim">{VECTOR_LABELS[reality.group]}</span>
-                <span className="h-[2px] w-[2px] rounded-full bg-white/25" />
+                <span className="h-[2px] w-[2px] rounded-full bg-ink/25" />
                 <span className="mono flex items-center gap-1.5 text-[7.5px] uppercase tracking-[0.13em] accent">
                   <span className="h-1 w-1 rounded-full" style={{ backgroundColor: reality.accent }} />
                   Branch stable / {reality.stability}%
@@ -397,9 +400,9 @@ export default function Dossier({
 
               <div className="mono mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[7.5px] uppercase tracking-[0.13em] text-dim">
                 <span>{reality.location}</span>
-                <span className="h-[2px] w-[2px] rounded-full bg-white/20" />
+                <span className="h-[2px] w-[2px] rounded-full bg-ink/20" />
                 <span>{reality.branchAge}</span>
-                <span className="h-[2px] w-[2px] rounded-full bg-white/20" />
+                <span className="h-[2px] w-[2px] rounded-full bg-ink/20" />
                 <span>Voice / {reality.voice}</span>
               </div>
 
@@ -412,9 +415,9 @@ export default function Dossier({
                   style={
                     saved
                       ? {
-                          borderColor: `${reality.accent}66`,
-                          color: reality.accent,
-                          backgroundColor: `${reality.accent}0d`,
+                          borderColor: 'color-mix(in srgb, var(--accent-ink) 50%, transparent)',
+                          color: 'var(--accent-ink)',
+                          backgroundColor: `${reality.accent}14`,
                         }
                       : undefined
                   }
@@ -447,7 +450,7 @@ export default function Dossier({
           </div>
         </section>
 
-        <div className="sticky top-[64px] z-30 -mx-5 border-y border-white/[0.07] bg-[#070708]/90 px-5 backdrop-blur-xl md:-mx-8 md:px-8">
+        <div className="sticky top-[64px] z-30 -mx-5 border-y border-ink/[0.07] bg-void/90 px-5 backdrop-blur-xl md:-mx-8 md:px-8">
           <div className="flex items-center justify-between gap-4">
             <div className="flex gap-7" role="tablist" aria-label="Reality sections">
               {TABS.map((item) => (
@@ -464,7 +467,7 @@ export default function Dossier({
                 >
                   {item.label}
                   {item.id === 'transmission' && count > 0 && (
-                    <span className="mono text-[7px] text-[var(--accent)]/80">{count}</span>
+                    <span className="accent mono text-[7px] opacity-80">{count}</span>
                   )}
                 </button>
               ))}
@@ -481,7 +484,7 @@ export default function Dossier({
                     className="h-[2px] w-4"
                     style={{
                       backgroundColor:
-                        bar < count ? reality.accent : 'rgba(241,238,231,0.1)',
+                        bar < count ? reality.accent : 'rgb(var(--ink-rgb) / 0.1)',
                     }}
                   />
                 ))}
@@ -493,7 +496,7 @@ export default function Dossier({
         <div className="grid gap-10 pb-10 pt-8 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-14">
           <aside className="order-2 lg:order-1">
             <div className="space-y-4 lg:sticky lg:top-[132px]">
-              <div className="accent-border border bg-white/[0.018] p-5">
+              <div className="accent-border border bg-ink/[0.018] p-5">
                 <div className="flex items-center justify-between">
                   <p className="eyebrow !text-[8px] text-muted">Subject telemetry</p>
                   <span className="mono text-[8px] text-dim">{reality.stability}%</span>
@@ -508,20 +511,20 @@ export default function Dossier({
                     />
                   ))}
                 </div>
-                <div className="mt-5 border-t border-white/[0.07] pt-4">
+                <div className="mt-5 border-t border-ink/[0.07] pt-4">
                   <p className="eyebrow !text-[8px] text-dim">Personality</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {reality.traits.map((trait) => (
                       <span
                         key={trait}
-                        className="border border-white/[0.1] px-2 py-1 font-mono text-[7px] uppercase tracking-[0.08em] text-muted"
+                        className="border border-ink/[0.1] px-2 py-1 font-mono text-[7px] uppercase tracking-[0.08em] text-muted"
                       >
                         {trait}
                       </span>
                     ))}
                   </div>
                 </div>
-                <dl className="mt-4 space-y-2 border-t border-white/[0.07] pt-4">
+                <dl className="mt-4 space-y-2 border-t border-ink/[0.07] pt-4">
                   <div className="flex items-start justify-between gap-3">
                     <dt className="font-mono text-[7px] uppercase tracking-[0.12em] text-dim">Location</dt>
                     <dd className="text-right text-[10px] leading-relaxed text-muted">{reality.location}</dd>
@@ -537,7 +540,7 @@ export default function Dossier({
                 </dl>
               </div>
 
-              <div className="border border-white/[0.07] bg-white/[0.012] p-5">
+              <div className="border border-ink/[0.07] bg-ink/[0.012] p-5">
                 <p className="eyebrow !text-[8px] text-dim">Divergence trigger</p>
                 <p className="serif-italic mt-3 text-[17px] leading-[1.45] text-ink/80">
                   &ldquo;{session.divergence}&rdquo;
@@ -545,7 +548,7 @@ export default function Dossier({
                 <p className="mt-3 line-clamp-3 text-[10px] leading-relaxed text-muted/70">
                   {session.situation}
                 </p>
-                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
+                <div className="mt-4 flex items-center justify-between border-t border-ink/[0.06] pt-3">
                   <span className="mono text-[7px] uppercase tracking-[0.1em] text-dim">
                     Run {session.sessionId.slice(-4)}
                   </span>
@@ -594,7 +597,7 @@ export default function Dossier({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] py-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/[0.07] py-6">
           <button
             type="button"
             onClick={() => onNavigate(prev.id, 'overview')}

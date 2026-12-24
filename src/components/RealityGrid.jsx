@@ -16,12 +16,12 @@ export default function RealityGrid({
   return (
     <main className="relative z-10 pt-[64px]">
       <div className="mx-auto w-full max-w-[1520px] px-5 pb-8 md:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/[0.06] py-4">
           <p className="eyebrow text-dim">
-            Divergence resolved <span className="mx-2 text-white/15">/</span> 03 stable branches
+            Divergence resolved <span className="mx-2 text-ink/15">/</span> 03 stable branches
           </p>
           <p className="eyebrow flex items-center gap-2 text-dim">
-            <span className="h-1 w-1 rounded-full bg-[#5cd6c5]/80" />
+            <span className="h-1 w-1 rounded-full bg-mint/80" />
             Run {session.sessionId.slice(-4)} · {formatDate(session.createdAt)}
           </p>
         </div>
@@ -60,20 +60,20 @@ export default function RealityGrid({
             </div>
           </div>
 
-          <div className="mt-9 grid gap-px border border-white/[0.08] bg-white/[0.065] md:grid-cols-2 xl:grid-cols-[1fr_1fr_auto]">
-            <div className="bg-[#09090b] p-4 sm:p-5">
+          <div className="mt-9 grid gap-px border border-ink/[0.08] bg-ink/[0.065] md:grid-cols-2 xl:grid-cols-[1fr_1fr_auto]">
+            <div className="bg-surface p-4 sm:p-5">
               <p className="eyebrow !text-[8px] text-dim">Current vector</p>
               <p className="mt-2 line-clamp-2 text-[11.5px] leading-relaxed text-muted">
                 {session.situation}
               </p>
             </div>
-            <div className="bg-[#09090b] p-4 sm:p-5">
+            <div className="bg-surface p-4 sm:p-5">
               <p className="eyebrow !text-[8px] text-dim">The divergence</p>
               <p className="mt-2 line-clamp-2 text-[11.5px] leading-relaxed text-muted">
                 {session.divergence}
               </p>
             </div>
-            <div className="flex items-center justify-between gap-4 bg-[#09090b] p-4 sm:p-5 xl:min-w-[190px] xl:flex-col xl:items-start xl:justify-between">
+            <div className="flex items-center justify-between gap-4 bg-surface p-4 sm:p-5 xl:min-w-[190px] xl:flex-col xl:items-start xl:justify-between">
               <p className="mono text-[8px] uppercase tracking-[0.14em] text-dim">
                 Subject / you
               </p>
@@ -101,15 +101,15 @@ export default function RealityGrid({
             ))}
           </div>
 
-          <section className="relative mt-5 overflow-hidden border border-white/[0.08] bg-[#0a0a0c]/60">
+          <section className="relative mt-5 overflow-hidden border border-ink/[0.08] bg-surface/60">
             <div
               className="pointer-events-none absolute -right-24 -top-28 h-64 w-64 rounded-full opacity-25 blur-[80px]"
-              style={{ backgroundColor: resonant ? '#e8b45c' : '#5cd6c5' }}
+              style={{ backgroundColor: resonant ? 'rgb(var(--amber-rgb))' : 'rgb(var(--mint-rgb))' }}
             />
             <div className="relative grid gap-7 p-5 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <span className={resonant ? 'pulse-dot !bg-[#e8b45c] after:!border-[#e8b45c]/40' : 'pulse-dot'} />
+                  <span className={resonant ? 'pulse-dot !bg-amber after:!border-amber/40' : 'pulse-dot'} />
                   <p className="eyebrow !text-[8px] text-muted">Convergence protocol</p>
                 </div>
                 <h2 className="serif mt-3 text-[26px] leading-tight text-ink sm:text-[31px]">
@@ -130,17 +130,24 @@ export default function RealityGrid({
                         key={reality.id}
                         type="button"
                         onClick={() => onOpenReality(reality.id, 'transmission')}
-                        className="group flex items-center gap-2 border border-white/[0.09] bg-white/[0.02] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-dim transition-colors hover:border-white/20 hover:text-ink"
+                        className="group flex items-center gap-2 border border-ink/[0.09] bg-ink/[0.02] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-dim transition-colors hover:border-ink/20 hover:text-ink"
                         style={
                           unlocked
-                            ? { borderColor: `${reality.accent}55`, color: reality.accent }
+                            ? {
+                                '--accent': reality.accent,
+                                borderColor:
+                                  'color-mix(in srgb, var(--accent-ink) 45%, transparent)',
+                                color: 'var(--accent-ink)',
+                              }
                             : undefined
                         }
                       >
                         <span
                           className="h-1.5 w-1.5 rounded-full"
                           style={{
-                            backgroundColor: unlocked ? reality.accent : 'rgba(241,238,231,0.16)',
+                            backgroundColor: unlocked
+                              ? reality.accent
+                              : 'rgb(var(--ink-rgb) / 0.16)',
                           }}
                         />
                         {reality.letter} / {unlocked ? 'saturated' : `${Math.min(count, 3)} of 3`}
@@ -166,7 +173,7 @@ export default function RealityGrid({
                       style={{
                         backgroundColor: isUnlocked(session, reality.id)
                           ? reality.accent
-                          : 'rgba(241,238,231,0.1)',
+                          : 'rgb(var(--ink-rgb) / 0.1)',
                       }}
                     />
                   ))}
@@ -176,7 +183,7 @@ export default function RealityGrid({
                   onClick={onOpenConvergence}
                   disabled={!resonant}
                   className={`btn-outline w-full justify-between lg:w-[210px] ${
-                    resonant ? '!border-[#e8b45c]/40 !text-[#e8b45c] hover:!bg-[#e8b45c]/[0.06]' : ''
+                    resonant ? '!border-amber/40 !text-amber hover:!bg-amber/[0.06]' : ''
                   }`}
                 >
                   {resonant ? 'Open final signal' : 'Channels incomplete'}
@@ -189,7 +196,7 @@ export default function RealityGrid({
             </div>
           </section>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.06] pt-5">
             <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-dim/60">
               Every question leaves a mark on the questioner
             </p>

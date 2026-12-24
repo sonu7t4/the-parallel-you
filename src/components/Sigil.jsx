@@ -97,7 +97,7 @@ export default function Sigil({ variant = 'orbit', accent = '#d8cdb4', className
 
   return (
     <svg
-      className={className}
+      className={`sigil ${className}`}
       viewBox="0 0 200 200"
       fill="none"
       aria-hidden="true"

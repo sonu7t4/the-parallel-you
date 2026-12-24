@@ -20,8 +20,10 @@ import {
   downloadTranscript,
   loadArchive,
   loadSession,
+  loadThemePreference,
   persistArchive,
   persistSession,
+  saveThemePreference,
 } from './lib/storage'
 import { startAmbient, stopAmbient } from './lib/audio'
 
@@ -37,6 +39,7 @@ export default function App() {
   const [toast, setToast] = useState(null)
   const [pendingReplies, setPendingReplies] = useState({})
   const [audioOn, setAudioOn] = useState(false)
+  const [theme, setTheme] = useState(() => loadThemePreference())
 
   const replyTimers = useRef({})
   const toastTimer = useRef(null)
@@ -52,6 +55,14 @@ export default function App() {
   useEffect(() => {
     if (session) persistSession(session)
   }, [session])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'light' ? '#f2eee6' : '#070708')
+    saveThemePreference(theme)
+  }, [theme])
 
   useEffect(() => {
     const locked = archiveOpen || convergenceOpen
@@ -310,11 +321,13 @@ export default function App() {
           archiveCount={archive.length}
           convergenceAvailable={convergenceAvailable}
           audioOn={audioOn}
+          theme={theme}
           onHome={handleNewRun}
           onNewRun={handleNewRun}
           onArchive={() => setArchiveOpen(true)}
           onOpenConvergence={openConvergence}
           onToggleAudio={() => setAudioOn((value) => !value)}
+          onToggleTheme={() => setTheme((value) => (value === 'light' ? 'dark' : 'light'))}
         />
 
         {phase === 'landing' && (

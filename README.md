@@ -18,6 +18,10 @@ npm run build
 npm run preview
 ```
 
+## Themes
+
+The experiment has a dark laboratory theme and a warm light theme. The choice is remembered in `localStorage` and defaults to your browser’s color scheme. Use the header toggle to switch themes.
+
 ## What happens
 
 1. **Calibration.** Two coordinates: your current life and the divergence.

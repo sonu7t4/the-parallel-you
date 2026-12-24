@@ -7,7 +7,7 @@ export default function Intervention({ reality, intervention, onIntervene }) {
 
   if (delivered) {
     return (
-      <section className="mt-11 border-t border-white/[0.08] pt-8">
+      <section className="mt-11 border-t border-ink/[0.08] pt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Check size={13} className="accent" />
@@ -23,11 +23,11 @@ export default function Intervention({ reality, intervention, onIntervene }) {
           <p className="serif-italic mt-3 text-[20px] leading-[1.45] text-ink sm:text-[23px]">
             {delivered.outcome}
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-4">
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-ink/[0.08] pt-4">
             <span className="mono text-[8px] uppercase tracking-[0.14em] accent">
               {delivered.event.mark}
             </span>
-            <span className="h-[2px] w-[2px] rounded-full bg-white/25" />
+            <span className="h-[2px] w-[2px] rounded-full bg-ink/25" />
             <span className="text-[11px] text-muted">{delivered.event.title}</span>
           </div>
         </div>
@@ -39,10 +39,10 @@ export default function Intervention({ reality, intervention, onIntervene }) {
   }
 
   return (
-    <section className="mt-11 border-t border-white/[0.08] pt-8">
+    <section className="mt-11 border-t border-ink/[0.08] pt-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow !text-[8px] text-[#e8b45c]/75">Optional / irreversible</p>
+          <p className="eyebrow !text-[8px] text-amber/75">Optional / irreversible</p>
           <h2 className="serif mt-2 text-[26px] leading-tight text-ink sm:text-[30px]">
             Open a channel.{' '}
             <span className="serif-italic text-bone">Change something.</span>
@@ -71,7 +71,8 @@ export default function Intervention({ reality, intervention, onIntervene }) {
               <span
                 className="h-1.5 w-1.5 rounded-full border"
                 style={{
-                  borderColor: choice === key ? reality.accent : 'rgba(241,238,231,0.2)',
+                  borderColor:
+                    choice === key ? reality.accent : 'rgb(var(--ink-rgb) / 0.2)',
                   backgroundColor: choice === key ? reality.accent : 'transparent',
                 }}
               />
@@ -85,7 +86,7 @@ export default function Intervention({ reality, intervention, onIntervene }) {
       </div>
 
       {choice && (
-        <div className="anim-message mt-4 flex flex-wrap items-center justify-between gap-4 border border-white/[0.09] bg-white/[0.02] p-4">
+        <div className="anim-message mt-4 flex flex-wrap items-center justify-between gap-4 border border-ink/[0.09] bg-ink/[0.02] p-4">
           <p className="max-w-lg font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-dim">
             This action cannot be undone. The other version will feel it as a thought.
           </p>
@@ -94,9 +95,9 @@ export default function Intervention({ reality, intervention, onIntervene }) {
             onClick={() => onIntervene(reality.id, choice)}
             className="group flex items-center gap-3 border px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
             style={{
-              borderColor: `${reality.accent}66`,
-              color: reality.accent,
-              backgroundColor: `${reality.accent}0d`,
+              borderColor: 'color-mix(in srgb, var(--accent-ink) 50%, transparent)',
+              color: 'var(--accent-ink)',
+              backgroundColor: `${reality.accent}14`,
             }}
           >
             Transmit to subject {reality.letter}

@@ -10,6 +10,24 @@
     />
     <title>THE PARALLEL YOU — Identity Divergence Engine</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('tpy.theme.v1')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.querySelector('meta[name="theme-color"]').setAttribute(
+            'content',
+            theme === 'light' ? '#f2eee6' : '#070708',
+          )
+        } catch (error) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

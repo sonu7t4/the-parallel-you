@@ -1,4 +1,4 @@
-import { ArchiveIcon, Plus, SignalMark, Sound } from './Icons'
+import { ArchiveIcon, Moon, Plus, SignalMark, Sound, Sun } from './Icons'
 
 export default function Header({
   session,
@@ -6,14 +6,16 @@ export default function Header({
   archiveCount,
   convergenceAvailable,
   audioOn,
+  theme,
   onHome,
   onNewRun,
   onArchive,
   onOpenConvergence,
   onToggleAudio,
+  onToggleTheme,
 }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.055] bg-[#070708]/72 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/[0.055] bg-void/72 backdrop-blur-xl">
       <div className="mx-auto flex h-[64px] max-w-[1520px] items-center justify-between px-5 md:px-8">
         <button
           type="button"
@@ -27,7 +29,7 @@ export default function Header({
           </span>
         </button>
 
-        <nav className="flex items-center gap-4 sm:gap-6" aria-label="Primary">
+        <nav className="flex items-center gap-3 sm:gap-5 lg:gap-6" aria-label="Primary">
           {session && (
             <span className="mono hidden text-[8px] tracking-[0.16em] text-dim xl:inline">
               RUN / {session.sessionId.slice(-4)} · 03 BRANCHES
@@ -38,9 +40,9 @@ export default function Header({
             <button
               type="button"
               onClick={onOpenConvergence}
-              className="group hidden items-center gap-2 border border-[#e8b45c]/30 bg-[#e8b45c]/[0.06] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-[#e8b45c] transition-colors hover:bg-[#e8b45c]/10 sm:flex sm:px-3"
+              className="group hidden items-center gap-2 border border-amber/30 bg-amber/[0.06] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-amber transition-colors hover:bg-amber/10 sm:flex sm:px-3"
             >
-              <span className="pulse-dot !bg-[#e8b45c] after:!border-[#e8b45c]/40" />
+              <span className="pulse-dot !bg-amber after:!border-amber/40" />
               <span className="hidden sm:inline">Final signal</span>
               <span className="sm:hidden">Signal</span>
             </button>
@@ -57,6 +59,18 @@ export default function Header({
             <ArchiveIcon size={13} />
             <span className="hidden sm:inline">Archive</span>
             <span className="text-ink/80">[{String(archiveCount).padStart(2, '0')}]</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="nav-link flex items-center gap-2"
+            aria-pressed={theme === 'light'}
+            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+          >
+            {theme === 'light' ? <Sun size={14} /> : <Moon size={14} />}
+            <span className="hidden lg:inline">{theme === 'light' ? 'Light' : 'Dark'}</span>
           </button>
 
           <button
