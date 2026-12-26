@@ -1,6 +1,5 @@
 const SESSION_KEY = 'tpy.session.v1'
 const ARCHIVE_KEY = 'tpy.archive.v1'
-const AUDIO_KEY = 'tpy.audio.v1'
 const THEME_KEY = 'tpy.theme.v1'
 
 function safeParse(value, fallback) {
@@ -74,24 +73,6 @@ export function createSnapshot(session, reality) {
     divergence: session.divergence,
     messageCount: (session.chats[reality.id] ?? []).filter((message) => message.from === 'you').length,
     intervention: session.interventions[reality.id] ?? null,
-  }
-}
-
-export function saveAudioPreference(enabled) {
-  if (typeof window === 'undefined') return
-  try {
-    window.localStorage.setItem(AUDIO_KEY, enabled ? 'on' : 'off')
-  } catch {
-    /* no-op */
-  }
-}
-
-export function loadAudioPreference() {
-  if (typeof window === 'undefined') return false
-  try {
-    return window.localStorage.getItem(AUDIO_KEY) === 'on'
-  } catch {
-    return false
   }
 }
 

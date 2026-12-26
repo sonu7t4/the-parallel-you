@@ -1,17 +1,15 @@
-import { ArchiveIcon, Moon, Plus, SignalMark, Sound, Sun } from './Icons'
+import { ArchiveIcon, Moon, Plus, SignalMark, Sun } from './Icons'
 
 export default function Header({
   session,
   phase,
   archiveCount,
   convergenceAvailable,
-  audioOn,
   theme,
   onHome,
   onNewRun,
   onArchive,
   onOpenConvergence,
-  onToggleAudio,
   onToggleTheme,
 }) {
   return (
@@ -71,17 +69,6 @@ export default function Header({
           >
             {theme === 'light' ? <Sun size={14} /> : <Moon size={14} />}
             <span className="hidden lg:inline">{theme === 'light' ? 'Light' : 'Dark'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleAudio}
-            className="nav-link flex items-center gap-2"
-            aria-pressed={audioOn}
-            aria-label={audioOn ? 'Turn ambient sound off' : 'Turn ambient sound on'}
-          >
-            <Sound size={14} on={audioOn} />
-            <span className="hidden lg:inline">{audioOn ? 'Sound on' : 'Sound off'}</span>
           </button>
         </nav>
       </div>

@@ -46,7 +46,6 @@ src/
   data/                   forty-five authored alternate selves
   lib/engine.js           seeded generation, intent matching, derived state
   lib/storage.js          session/archive persistence and transcript export
-  lib/audio.js            optional Web Audio ambience
   index.css               design tokens, atmosphere and component styles
 ```
 

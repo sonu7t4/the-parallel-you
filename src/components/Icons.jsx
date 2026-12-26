@@ -293,21 +293,3 @@ export function Moon({ className = '', size = 16 }) {
   )
 }
 
-export function Sound({ className = '', size = 16, on = false }) {
-  return (
-    <svg
-      className={className}
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="M4 9.5v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity={on ? 1 : 0.45} />
-      <path d="M8 7v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity={on ? 0.9 : 0.7} />
-      <path d="M12 4.5v15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity={on ? 0.75 : 0.5} />
-      <path d="M16 7v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity={on ? 0.9 : 0.3} />
-      <path d="M20 9.5v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity={on ? 1 : 0.2} />
-    </svg>
-  )
-}

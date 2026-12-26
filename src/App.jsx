@@ -25,7 +25,6 @@ import {
   persistSession,
   saveThemePreference,
 } from './lib/storage'
-import { startAmbient, stopAmbient } from './lib/audio'
 
 export default function App() {
   const [session, setSession] = useState(() => loadSession())
@@ -38,7 +37,6 @@ export default function App() {
   const [convergenceOpen, setConvergenceOpen] = useState(false)
   const [toast, setToast] = useState(null)
   const [pendingReplies, setPendingReplies] = useState({})
-  const [audioOn, setAudioOn] = useState(false)
   const [theme, setTheme] = useState(() => loadThemePreference())
 
   const replyTimers = useRef({})
@@ -74,19 +72,8 @@ export default function App() {
     return () => {
       Object.values(replyTimers.current).forEach((timer) => window.clearTimeout(timer))
       window.clearTimeout(toastTimer.current)
-      stopAmbient()
     }
   }, [])
-
-  const handleToggleAudio = useCallback(() => {
-    const next = !audioOn
-    setAudioOn(next)
-    if (next) {
-      startAmbient().catch(() => setAudioOn(false))
-    } else {
-      stopAmbient()
-    }
-  }, [audioOn])
 
   const showToast = useCallback((message) => {
     window.clearTimeout(toastTimer.current)
@@ -319,13 +306,11 @@ export default function App() {
           phase={phase}
           archiveCount={archive.length}
           convergenceAvailable={convergenceAvailable}
-          audioOn={audioOn}
           theme={theme}
           onHome={handleNewRun}
           onNewRun={handleNewRun}
           onArchive={() => setArchiveOpen(true)}
           onOpenConvergence={openConvergence}
-          onToggleAudio={handleToggleAudio}
           onToggleTheme={() => setTheme((value) => (value === 'light' ? 'dark' : 'light'))}
         />
 
