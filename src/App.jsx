@@ -71,23 +71,22 @@ export default function App() {
   }, [archiveOpen, convergenceOpen])
 
   useEffect(() => {
-    if (!audioOn) return undefined
-    let cancelled = false
-    startAmbient().catch(() => {
-      if (!cancelled) setAudioOn(false)
-    })
-    return () => {
-      cancelled = true
-      stopAmbient()
-    }
-  }, [audioOn])
-
-  useEffect(() => {
     return () => {
       Object.values(replyTimers.current).forEach((timer) => window.clearTimeout(timer))
       window.clearTimeout(toastTimer.current)
+      stopAmbient()
     }
   }, [])
+
+  const handleToggleAudio = useCallback(() => {
+    const next = !audioOn
+    setAudioOn(next)
+    if (next) {
+      startAmbient().catch(() => setAudioOn(false))
+    } else {
+      stopAmbient()
+    }
+  }, [audioOn])
 
   const showToast = useCallback((message) => {
     window.clearTimeout(toastTimer.current)
@@ -326,7 +325,7 @@ export default function App() {
           onNewRun={handleNewRun}
           onArchive={() => setArchiveOpen(true)}
           onOpenConvergence={openConvergence}
-          onToggleAudio={() => setAudioOn((value) => !value)}
+          onToggleAudio={handleToggleAudio}
           onToggleTheme={() => setTheme((value) => (value === 'light' ? 'dark' : 'light'))}
         />
 
